@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Streamlit secrets (NEVER commit GEE service account keys or tokens)
+.streamlit/secrets.toml
+
+# Environment variables
+.env
+
+# Cached analysis outputs (regenerate via src/*.py — keep .gitkeep only)
+data/*.json
+
+# Earth Engine credentials persisted locally
+.config/earthengine/
+
+# OS / editor noise
+.DS_Store
+.vscode/
+*.log

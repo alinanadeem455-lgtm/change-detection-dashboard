@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   Global base
+   ========================================================================== */
+html, body, [class*="st-"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background: radial-gradient(circle at 15% 0%, #171B26 0%, #12151C 45%, #0F1117 100%) !important;
+    color: #F5F5F5 !important;
+}
+
+/* Hide default Streamlit chrome for a cleaner product feel */
+#MainMenu, header[data-testid="stHeader"] { background: transparent; }
+footer { visibility: hidden; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #12151C; }
+::-webkit-scrollbar-thumb { background: #2A2F3D; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+/* ==========================================================================
+   Hero / landing header
+   ========================================================================== */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(59,130,246,0.04));
+    border: 1px solid rgba(59,130,246,0.35);
+    color: #93C5FD;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #FFFFFF 30%, #93C5FD 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+}
+
+.hero-subtitle {
+    font-size: 1.05rem;
+    color: #9CA3AF;
+    max-width: 720px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+.hero-stats-row {
+    display: flex;
+    gap: 28px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.hero-stat {
+    min-width: 140px;
+}
+
+.hero-stat .num {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #F5F5F5;
+}
+
+.hero-stat .lbl {
+    font-size: 0.78rem;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   Section headings
+   ========================================================================== */
+.section-header {
+    font-size: 0.80rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #93C5FD;
+    margin-top: 28px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #232838;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   Module cards (landing page)
+   ========================================================================== */
+.css-card {
+    position: relative;
+    background: linear-gradient(160deg, #1A1E27 0%, #171A22 100%);
+    border: 1px solid #232838;
+    border-radius: 16px;
+    padding: 26px 24px 22px 24px;
+    margin-bottom: 18px;
+    min-height: 250px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.css-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent, #3B82F6);
+    opacity: 0.85;
+}
+
+.css-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(59,130,246,0.55);
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,0.65), 0 0 0 1px rgba(59,130,246,0.12);
+}
+
+.css-card h3 {
+    margin-bottom: 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.css-card .loc-tag {
+    color: #9CA3AF;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.css-card p.desc {
+    color: #C4C9D4;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 14px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ==========================================================================
+   Metric Highlight Cards (module pages)
+   ========================================================================== */
+.metric-card-deforest,
+.metric-card-urban,
+.metric-card-glacier {
+    background: linear-gradient(135deg, #1A1E27 0%, #171A22 100%);
+    border-top: 1px solid #232838;
+    border-right: 1px solid #232838;
+    border-bottom: 1px solid #232838;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px -18px rgba(0,0,0,0.6);
+}
+
+.metric-card-deforest { border-left: 6px solid #2E7D32; }
+.metric-card-urban    { border-left: 6px solid #4FC3F7; }
+.metric-card-glacier  { border-left: 6px solid #80DEEA; }
+
+.metric-val {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: 6px;
+    letter-spacing: -0.02em;
+}
+
+.metric-lbl {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #9CA3AF;
+}
+
+/* Secondary small stat pills placed next to headline metric */
+.mini-stat-row { display: flex; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+.mini-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 16px;
+    min-width: 150px;
+}
+.mini-stat .v { font-size: 1.15rem; font-weight: 700; }
+.mini-stat .l { font-size: 0.72rem; color: #8B92A3; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.stButton > button {
+    background: linear-gradient(135deg, #3B82F6, #2563EB) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1.1rem !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+    box-shadow: 0 8px 18px -10px rgba(37,99,235,0.7) !important;
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(37,99,235,0.85) !important;
+}
+.stButton > button:active { transform: translateY(0); }
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+section[data-testid="stSidebar"] {
+    background: #14171F !important;
+    border-right: 1px solid #232838;
+}
+section[data-testid="stSidebar"] .stMarkdown h3 {
+    color: #93C5FD;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Alerts / warnings
+   ========================================================================== */
+div[data-testid="stAlert"] {
+    background: rgba(59,130,246,0.08) !important;
+    border: 1px solid rgba(59,130,246,0.3) !important;
+    border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.custom-footer {
+    border-top: 1px solid #232838;
+    margin-top: 48px;
+    padding-top: 20px;
+    color: #6B7280;
+    font-size: 0.85rem;
+    text-align: center;
+}
+.custom-footer a {
+    color: #3B82F6;
+    text-decoration: none;
+    font-weight: 600;
+}
+.custom-footer a:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   Live badge for EE session status
+   ========================================================================== */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+.status-pill.live {
+    background: rgba(34,197,94,0.12);
+    color: #4ADE80;
+    border: 1px solid rgba(34,197,94,0.35);
+}
+.status-pill.cached {
+    background: rgba(234,179,8,0.12);
+    color: #FACC15;
+    border: 1px solid rgba(234,179,8,0.35);
+}
+.status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+}
